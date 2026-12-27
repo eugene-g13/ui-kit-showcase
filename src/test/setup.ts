@@ -1,22 +1,16 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach, beforeEach } from 'vitest';
+import '@/styles/index.css';
+import { beforeEach } from 'vitest';
+import { commands } from 'vitest/browser';
 
-import { installMatchMedia, resetMatchMedia } from './matchMedia';
+beforeEach(async () => {
+  // Cleared before a test, not after it: a file can get the browser context of an earlier file, storage included.
+  localStorage.clear();
+  await commands.emulateColorScheme('light');
 
-installMatchMedia();
-
-beforeEach(() => {
   // index.html ships this meta; the color scheme code reads and writes it.
+  document.querySelector('meta[name="color-scheme"]')?.remove();
   const meta = document.createElement('meta');
   meta.name = 'color-scheme';
   meta.content = 'light dark';
   document.head.append(meta);
-});
-
-afterEach(() => {
-  cleanup();
-  document.head.replaceChildren();
-  localStorage.clear();
-  resetMatchMedia();
 });

@@ -1,7 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-
-import { setSystemPrefersDark } from '@/test/matchMedia';
+import { renderHook } from 'vitest-browser-react';
+import { commands } from 'vitest/browser';
 
 import indexHtml from '../../index.html?raw';
 import {
@@ -56,28 +55,22 @@ describe('color scheme preference', () => {
     expect(metaContent()).toBe('dark');
   });
 
-  it('follows a change made in another tab', () => {
-    const { result } = renderHook(() => useColorSchemePreference());
+  it('follows a change made in another tab', async () => {
+    const { result } = await renderHook(() => useColorSchemePreference());
 
-    act(() => {
-      window.dispatchEvent(new StorageEvent('storage', { key: COLOR_SCHEME_STORAGE_KEY, newValue: 'dark' }));
-    });
-    expect(result.current).toBe('dark');
+    window.dispatchEvent(new StorageEvent('storage', { key: COLOR_SCHEME_STORAGE_KEY, newValue: 'dark' }));
+    await expect.poll(() => result.current).toBe('dark');
 
-    act(() => {
-      window.dispatchEvent(new StorageEvent('storage', { key: null }));
-    });
-    expect(result.current).toBe('system');
+    window.dispatchEvent(new StorageEvent('storage', { key: null }));
+    await expect.poll(() => result.current).toBe('system');
   });
 
-  it('reports the current system scheme and its changes', () => {
-    const { result } = renderHook(() => useSystemColorScheme());
+  it('reports the current system scheme and its changes', async () => {
+    const { result } = await renderHook(() => useSystemColorScheme());
     expect(result.current).toBe('light');
 
-    act(() => {
-      setSystemPrefersDark(true);
-    });
-    expect(result.current).toBe('dark');
+    await commands.emulateColorScheme('dark');
+    await expect.poll(() => result.current).toBe('dark');
   });
 });
 

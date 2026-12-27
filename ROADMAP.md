@@ -16,7 +16,8 @@ Each stage ends with a review. Every stage leaves the deployed site working and 
 | Repository layout    | Single Vite package with Oxlint import boundaries                              |
 | Code rules           | dev-standards templates: `.claude/rules/`, Oxlint, Oxfmt, Knip                 |
 | Form library         | TanStack Form v1; a form is submitted only by its button                       |
-| Browser tests        | Playwright in stage 7                                                          |
+| Component tests      | Vitest Browser Mode in headless Chromium; pure logic in Node                   |
+| End-to-end tests     | Playwright in stage 7                                                          |
 | Hosting              | Cloudflare Workers Static Assets, deployed by Workers Builds                   |
 | Theme switching      | `light-dark()` tokens; an override pins `<meta name="color-scheme">`           |
 | Browser support      | Baseline Widely available; targets in `vite.config.ts`                         |
@@ -26,8 +27,6 @@ Each stage ends with a review. Every stage leaves the deployed site working and 
 
 - **Typeface**, decide in stage 2: the system font stack for now; a self-hosted
   variable font would be a new dependency.
-- **`@testing-library/user-event`**, decide before stage 2: real keyboard and pointer sequences
-  for component tests; a new dependency.
 - **Mirror host and domain**, decide before the mirror is built: Yandex Cloud Object Storage or
   Selectel for hosting; a domain and DNS for the mirror that do not depend on Cloudflare. Decide
   together with the custom domain from stage 7.

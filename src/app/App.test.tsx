@@ -1,19 +1,19 @@
-import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { render } from 'vitest-browser-react';
 
 import { expectNoAxeViolations } from '@/test/expectNoAxeViolations';
 
 import { App } from './App';
 
 describe('App', () => {
-  it('renders the page heading', () => {
-    render(<App />);
+  it('renders the page heading', async () => {
+    const screen = await render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'UI Kit Showcase' })).toBeInTheDocument();
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'UI Kit Showcase' })).toBeVisible();
   });
 
   it('has no detectable accessibility violations', async () => {
-    const { container } = render(<App />);
+    const { container } = await render(<App />);
 
     await expectNoAxeViolations(container);
   });

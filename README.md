@@ -8,7 +8,7 @@ A personal design system and the apps built with it: design tokens, accessible c
 ## Stack
 
 Vite, React 19 with React Compiler, TypeScript, Tailwind CSS v4, Base UI, TanStack Table, Virtual
-and Router, zod, Vitest and Testing Library. Hosted on Cloudflare Workers.
+and Router, zod, Vitest with component tests in a real browser. Hosted on Cloudflare Workers.
 
 ## Getting started
 
@@ -17,6 +17,12 @@ Requires Node 24 (see `.nvmrc`) and pnpm.
 ```sh
 pnpm install
 pnpm dev
+```
+
+Component tests run in headless Chromium. Install it once before `pnpm test`:
+
+```sh
+pnpm exec playwright install --only-shell chromium
 ```
 
 | Script                        | What it does                                                 |

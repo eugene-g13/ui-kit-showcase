@@ -1,7 +1,10 @@
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+
+import { emulateColorScheme } from './src/test/emulateColorScheme';
 
 // Baseline Widely available as of December 2026, from baseline-browser-mapping. The older
 // defaults of Vite and Tailwind would rewrite light-dark() into a polyfill that resolves colors
@@ -22,10 +25,37 @@ export default defineConfig({
     target: browserTargets,
   },
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
     restoreMocks: true,
-    // Vitest blanks CSS imports by default; the token tests and docs read tokens.css as text.
-    css: { include: [/\/src\/styles\/tokens\.css/] },
+    // The extension decides where a test runs: `.test.ts` is pure logic and needs no browser,
+    // `.test.tsx` renders something and gets a real one, with layout, focus and computed colors.
+    projects: [
+      {
+        test: {
+          name: 'unit',
+          include: ['src/**/*.test.ts'],
+          environment: 'node',
+          // Vitest blanks CSS imports by default; the token tests read tokens.css as text.
+          css: { include: [/\/src\/styles\/tokens\.css/] },
+        },
+      },
+      {
+        test: {
+          name: 'browser',
+          include: ['src/**/*.test.tsx'],
+          setupFiles: ['./src/test/setup.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            // Without it a test that looks for a missing element fails only after 15 seconds.
+            provider: playwright({ actionTimeout: 2000 }),
+            instances: [{ browser: 'chromium' }],
+            viewport: { width: 1280, height: 800 },
+            // The images would land in `src/`, next to the tests.
+            screenshotFailures: false,
+            commands: { emulateColorScheme },
+          },
+        },
+      },
+    ],
   },
 });

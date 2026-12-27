@@ -121,11 +121,10 @@ Import boundaries are enforced by Oxlint (`.oxlintrc.jsonc`); its messages give 
 
 ## Testing
 
-- Vitest + Testing Library in jsdom. Query by role and accessible name; test behavior, not internals.
-- Every component: `expectNoAxeViolations` from `@/test/expectNoAxeViolations`, keyboard
-  interaction, each documented state.
+- Query by role and accessible name; test behavior, not internals.
+- Every component: `expectNoAxeViolations` from `@/test/expectNoAxeViolations` (both color schemes, contrast
+  included), keyboard interaction, each documented state.
 - Pure logic (filters, sorting, schemas, generators) gets unit tests.
-- jsdom has no layout: test virtualized lists with a fixed `initialRect` or mocked sizes.
 
 ## Docs pages
 
