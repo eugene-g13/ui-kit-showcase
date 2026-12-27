@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A personal UI kit and a Warehouse & Orders demo app: design tokens, accessible components, complex tables and forms."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Applies a stored theme override before the first paint.
+      // The key and values must match src/app/colorScheme.ts.
+      try {
+        const scheme = localStorage.getItem('color-scheme');
+        if (scheme === 'light' || scheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>UI Kit Showcase</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

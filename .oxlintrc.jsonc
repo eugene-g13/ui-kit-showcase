@@ -1,0 +1,352 @@
+// Template from dev-standards: the part of the rules in `claude/rules/` that a linter can check.
+// The overrides after the template's own block are this project's additions.
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "unicorn", "oxc"],
+  "jsPlugins": ["./oxlint-rules.js"],
+  "options": {
+    // Lets the rules see the types: without it a forgotten `await` is not found.
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  // The syntax tree in `oxlint-rules.js` has no types, so every line there would break the `no-unsafe-*` rules.
+  "ignorePatterns": ["dist", "build", "coverage", "storybook-static", "oxlint-rules.js", ".wrangler"],
+  // Code that is wrong, not only untidy. The other categories mix useful rules with matters of taste, so their rules are picked below.
+  "categories": { "correctness": "error" },
+  "rules": {
+    // JavaScript.
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-unexpected-multiline": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "prefer-arrow-callback": "error",
+    "preserve-caught-error": "error",
+    // A circular import can crash the app at start, and TypeScript does not report it.
+    "import/no-cycle": "error",
+    // A property can be dropped by rest destructuring. Names left unused on purpose start with `_`.
+    "no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_"
+      }
+    ],
+
+    // TypeScript.
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-function-type": "error",
+    // `interface X extends Pick<Y, 'z'> {}` is a valid model.
+    "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
+
+    // TypeScript rules that need types.
+    // Only an `as` that TypeScript cannot confirm is an error: `value as string` for an `unknown` value. `as const` is fine.
+    "typescript/no-unsafe-type-assertion": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    // A `switch` over a union has a `case` for every value, even when it has a `default`.
+    "typescript/switch-exhaustiveness-check": "error",
+    // React ignores what a handler returns, so an async function in `onClick` is fine.
+    "typescript/no-misused-promises": ["error", { "checksVoidReturn": { "attributes": false } }],
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/restrict-plus-operands": "error",
+
+    // React.
+    "react/rules-of-hooks": "error",
+    "react/no-array-index-key": "error",
+    "react/no-unstable-nested-components": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    // Every component has its own file, even a small private one.
+    "react/no-multi-comp": "error",
+    // Fast Refresh cannot keep the state of a file that exports anything but components.
+    "react/only-export-components": "error",
+
+    // Modern and simpler JavaScript.
+    "unicorn/error-message": "error",
+    "unicorn/no-instanceof-builtins": "error",
+    "unicorn/no-typeof-undefined": "error",
+    "unicorn/no-useless-promise-resolve-reject": "error",
+    "unicorn/no-useless-switch-case": "error",
+    "unicorn/prefer-array-find": "error",
+    "unicorn/prefer-array-flat-map": "error",
+    "unicorn/prefer-array-some": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-default-parameters": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/prefer-string-replace-all": "error",
+    "unicorn/prefer-string-slice": "error",
+    "unicorn/prefer-structured-clone": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "local/file-named-after-export": "error",
+        "local/function-style": "error",
+        "local/no-duplicate-interface": "error",
+        "local/no-forward-ref": "error",
+        "local/props-interface": "error"
+      }
+    },
+    // TanStack Router: the file name is the URL, and the export is always `Route`. It stays last, so that it wins.
+    { "files": ["src/routes/**"], "rules": { "local/file-named-after-export": "off" } },
+
+    // Project additions.
+    {
+      // The rules the earlier ESLint config had beyond the template: typescript-eslint strict and stylistic,
+      // react-hooks with the React Compiler rules, and jsx-a11y strict.
+      // Accessibility is part of the product here.
+      "files": ["**/*.{ts,tsx}"],
+      "rules": {
+        // Nursery rules: a condition that is always true or always false,
+        // and `?.` instead of a chain of checks.
+        "typescript/no-unnecessary-condition": "error",
+        "typescript/prefer-optional-chain": "error",
+
+        "no-array-constructor": "error",
+        "no-empty-function": "error",
+        "no-regex-spaces": "error",
+        "no-useless-constructor": "error",
+        "typescript/adjacent-overload-signatures": "error",
+        "typescript/array-type": "error",
+        "typescript/ban-tslint-comment": "error",
+        "typescript/class-literal-property-style": "error",
+        "typescript/consistent-generic-constructors": "error",
+        "typescript/consistent-indexed-object-style": "error",
+        "typescript/consistent-type-assertions": "error",
+        "typescript/consistent-type-definitions": "error",
+        "typescript/dot-notation": "error",
+        "typescript/no-confusing-non-null-assertion": "error",
+        "typescript/no-confusing-void-expression": "error",
+        "typescript/no-deprecated": "error",
+        "typescript/no-dynamic-delete": "error",
+        "typescript/no-extraneous-class": "error",
+        "typescript/no-generated-empty-object-type": "error",
+        "typescript/no-inferrable-types": "error",
+        "typescript/no-invalid-void-type": "error",
+        "typescript/no-mixed-enums": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-non-null-asserted-nullish-coalescing": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unnecessary-boolean-literal-compare": "error",
+        "typescript/no-unnecessary-template-expression": "error",
+        "typescript/no-unnecessary-type-arguments": "error",
+        "typescript/no-unnecessary-type-constraint": "error",
+        "typescript/no-unnecessary-type-conversion": "error",
+        "typescript/no-unnecessary-type-parameters": "error",
+        "typescript/no-unsafe-class-instance-assignment": "error",
+        "typescript/no-unsafe-enum-assignment": "error",
+        "typescript/no-unsafe-enum-comparison": "error",
+        "typescript/non-nullable-type-assertion-style": "error",
+        "typescript/prefer-find": "error",
+        "typescript/prefer-for-of": "error",
+        "typescript/prefer-function-type": "error",
+        "typescript/prefer-includes": "error",
+        "typescript/prefer-literal-enum-member": "error",
+        "typescript/prefer-nullish-coalescing": "error",
+        "typescript/prefer-reduce-type-parameter": "error",
+        "typescript/prefer-regexp-exec": "error",
+        "typescript/prefer-return-this-type": "error",
+        "typescript/prefer-string-starts-ends-with": "error",
+        "typescript/related-getter-setter-pairs": "error",
+        "typescript/require-await": "error",
+        "typescript/restrict-plus-operands": [
+          "error",
+          {
+            "allowAny": false,
+            "allowBoolean": false,
+            "allowNullish": false,
+            "allowNumberAndString": false,
+            "allowRegExp": false
+          }
+        ],
+        "typescript/restrict-template-expressions": [
+          "error",
+          {
+            "allowAny": false,
+            "allowBoolean": false,
+            "allowNever": false,
+            "allowNullish": false,
+            "allowNumber": false,
+            "allowRegExp": false
+          }
+        ],
+        "typescript/return-await": ["error", "error-handling-correctness-only"],
+        "typescript/unified-signatures": "error",
+        "typescript/use-unknown-in-catch-callback-variable": "error",
+
+        "react/exhaustive-deps": "error",
+        "react/error-boundaries": "error",
+        "react/globals": "error",
+        "react/immutability": "error",
+        "react/incompatible-library": "error",
+        "react/preserve-manual-memoization": "error",
+        "react/purity": "error",
+        "react/refs": "error",
+        "react/set-state-in-effect": "error",
+        "react/set-state-in-render": "error",
+        "react/static-components": "error",
+        "react/unsupported-syntax": "error",
+        "react/use-memo": "error",
+
+        "jsx-a11y/alt-text": "error",
+        "jsx-a11y/anchor-has-content": "error",
+        "jsx-a11y/anchor-is-valid": "error",
+        "jsx-a11y/aria-activedescendant-has-tabindex": "error",
+        "jsx-a11y/aria-props": "error",
+        "jsx-a11y/aria-proptypes": "error",
+        "jsx-a11y/aria-role": "error",
+        "jsx-a11y/aria-unsupported-elements": "error",
+        "jsx-a11y/autocomplete-valid": "error",
+        "jsx-a11y/click-events-have-key-events": "error",
+        "jsx-a11y/heading-has-content": "error",
+        "jsx-a11y/html-has-lang": "error",
+        "jsx-a11y/iframe-has-title": "error",
+        "jsx-a11y/img-redundant-alt": "error",
+        "jsx-a11y/interactive-supports-focus": [
+          "error",
+          {
+            "tabbable": [
+              "button",
+              "checkbox",
+              "link",
+              "progressbar",
+              "searchbox",
+              "slider",
+              "spinbutton",
+              "switch",
+              "textbox"
+            ]
+          }
+        ],
+        "jsx-a11y/label-has-associated-control": "error",
+        "jsx-a11y/media-has-caption": "error",
+        "jsx-a11y/mouse-events-have-key-events": "error",
+        "jsx-a11y/no-access-key": "error",
+        "jsx-a11y/no-autofocus": "error",
+        "jsx-a11y/no-distracting-elements": "error",
+        "jsx-a11y/no-interactive-element-to-noninteractive-role": "error",
+        "jsx-a11y/no-noninteractive-element-interactions": [
+          "error",
+          { "body": ["onError", "onLoad"], "iframe": ["onError", "onLoad"], "img": ["onError", "onLoad"] }
+        ],
+        "jsx-a11y/no-noninteractive-element-to-interactive-role": "error",
+        "jsx-a11y/no-noninteractive-tabindex": [
+          "error",
+          { "tags": [], "roles": ["tabpanel"], "allowExpressionValues": true }
+        ],
+        "jsx-a11y/no-redundant-roles": "error",
+        "jsx-a11y/no-static-element-interactions": "error",
+        "jsx-a11y/role-has-required-aria-props": "error",
+        "jsx-a11y/role-supports-aria-props": "error",
+        "jsx-a11y/scope": "error",
+        "jsx-a11y/tabindex-no-positive": "error"
+      }
+    },
+
+    // Import boundaries. In Oxlint `*` in a group matches exactly one level of the path,
+    // so deeper paths need `**`.
+    {
+      "files": ["src/ui/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "@/docs/**", "@/demo/**", "@/routes/**"],
+                "message": "The kit must not depend on the app, docs or demo."
+              },
+              { "group": ["@/ui", "@/ui/**"], "message": "Inside the kit, use relative imports." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/docs/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/ui", "@/ui/*/**"],
+                "message": "Import a kit component from its folder: '@/ui/Button'."
+              },
+              { "group": ["@/demo/**"], "message": "Docs must not depend on the demo app." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/demo/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/ui", "@/ui/*/**"],
+                "message": "Import a kit component from its folder: '@/ui/Button'."
+              },
+              { "group": ["@/docs/**"], "message": "The demo app must not depend on docs." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**", "src/routes/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/ui", "@/ui/*/**"],
+                "message": "Import a kit component from its folder: '@/ui/Button'."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // The kit imports from `lib/`, so `lib/` importing the kit or the app
+      // would tie the kit to the app through it.
+      "files": ["src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/ui", "@/ui/**", "@/app/**", "@/docs/**", "@/demo/**", "@/routes/**"],
+                "message": "lib/ depends on nothing in the project: the kit and the app both build on it."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

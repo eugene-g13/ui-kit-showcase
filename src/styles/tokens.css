@@ -1,0 +1,199 @@
+/*
+ * Design tokens in two layers.
+ *
+ * Primitives (:root below) are raw OKLCH values inside the sRGB gamut. They stay outside @theme,
+ * so Tailwind generates no utilities for them and components cannot use them directly.
+ *
+ * Semantic tokens (@theme) are what components use. Each color resolves per color-scheme through
+ * light-dark(), so a theme switch only changes color-scheme and never redefines tokens.
+ * The token tests check the gamut, the references and the contrast of every semantic pair.
+ */
+
+@layer theme {
+  :root {
+    --neutral-0: oklch(1 0 0);
+    --neutral-25: oklch(0.985 0.002 265);
+    --neutral-50: oklch(0.97 0.003 265);
+    --neutral-100: oklch(0.945 0.005 265);
+    --neutral-150: oklch(0.92 0.006 265);
+    --neutral-200: oklch(0.885 0.008 265);
+    --neutral-300: oklch(0.76 0.013 265);
+    --neutral-400: oklch(0.64 0.017 265);
+    --neutral-500: oklch(0.56 0.019 265);
+    --neutral-600: oklch(0.49 0.019 265);
+    --neutral-700: oklch(0.42 0.017 265);
+    --neutral-800: oklch(0.34 0.014 265);
+    --neutral-850: oklch(0.29 0.012 265);
+    --neutral-900: oklch(0.25 0.011 265);
+    --neutral-925: oklch(0.215 0.01 265);
+    --neutral-950: oklch(0.19 0.009 265);
+    --neutral-975: oklch(0.165 0.008 265);
+
+    --accent-50: oklch(0.97 0.013 268);
+    --accent-100: oklch(0.935 0.028 268);
+    --accent-200: oklch(0.88 0.052 268);
+    --accent-300: oklch(0.79 0.094 268);
+    --accent-400: oklch(0.68 0.148 268);
+    --accent-500: oklch(0.575 0.205 268);
+    --accent-600: oklch(0.53 0.21 268);
+    --accent-700: oklch(0.465 0.19 268);
+    --accent-800: oklch(0.395 0.155 268);
+    --accent-900: oklch(0.31 0.11 268);
+    --accent-950: oklch(0.24 0.075 268);
+
+    --red-50: oklch(0.97 0.013 25);
+    --red-100: oklch(0.935 0.03 25);
+    --red-200: oklch(0.88 0.06 25);
+    --red-300: oklch(0.79 0.11 25);
+    --red-400: oklch(0.69 0.165 25);
+    --red-500: oklch(0.58 0.2 25);
+    --red-600: oklch(0.54 0.2 25);
+    --red-700: oklch(0.47 0.175 25);
+    --red-800: oklch(0.395 0.14 25);
+    --red-900: oklch(0.31 0.09 25);
+    --red-950: oklch(0.24 0.065 25);
+
+    --amber-50: oklch(0.975 0.016 70);
+    --amber-100: oklch(0.95 0.033 70);
+    --amber-200: oklch(0.915 0.06 70);
+    --amber-300: oklch(0.86 0.1 70);
+    --amber-400: oklch(0.8 0.155 70);
+    --amber-500: oklch(0.72 0.15 70);
+    --amber-600: oklch(0.6 0.125 70);
+    --amber-700: oklch(0.5 0.1 70);
+    --amber-800: oklch(0.41 0.08 70);
+    --amber-900: oklch(0.31 0.06 70);
+    --amber-950: oklch(0.25 0.045 70);
+
+    --green-50: oklch(0.97 0.02 152);
+    --green-100: oklch(0.94 0.045 152);
+    --green-200: oklch(0.885 0.075 152);
+    --green-300: oklch(0.8 0.12 152);
+    --green-400: oklch(0.71 0.145 152);
+    --green-500: oklch(0.62 0.145 152);
+    --green-600: oklch(0.53 0.13 152);
+    --green-700: oklch(0.46 0.11 152);
+    --green-800: oklch(0.385 0.09 152);
+    --green-900: oklch(0.3 0.06 152);
+    --green-950: oklch(0.24 0.045 152);
+
+    --alpha-shadow-light: oklch(0.25 0.02 265 / 0.08);
+    --alpha-shadow-dark: oklch(0 0 0 / 0.4);
+    --alpha-scrim-light: oklch(0.25 0.02 265 / 0.45);
+    --alpha-scrim-dark: oklch(0 0 0 / 0.6);
+  }
+}
+
+/* static: emit every token, including ones only read through var() at runtime (docs). */
+@theme static {
+  --color-*: initial;
+
+  --color-bg: light-dark(var(--neutral-0), var(--neutral-975));
+  --color-bg-subtle: light-dark(var(--neutral-50), var(--neutral-950));
+  --color-bg-muted: light-dark(var(--neutral-100), var(--neutral-900));
+  --color-bg-emphasis: light-dark(var(--neutral-150), var(--neutral-850));
+  --color-bg-inverse: light-dark(var(--neutral-900), var(--neutral-100));
+  --color-surface: light-dark(var(--neutral-0), var(--neutral-925));
+  --color-overlay: light-dark(var(--alpha-scrim-light), var(--alpha-scrim-dark));
+
+  --color-fg: light-dark(var(--neutral-950), var(--neutral-50));
+  --color-fg-muted: light-dark(var(--neutral-600), var(--neutral-400));
+  --color-fg-disabled: light-dark(var(--neutral-300), var(--neutral-700));
+  --color-fg-inverse: light-dark(var(--neutral-25), var(--neutral-950));
+
+  --color-border: light-dark(var(--neutral-200), var(--neutral-850));
+  --color-border-strong: light-dark(var(--neutral-400), var(--neutral-500));
+
+  --color-accent: var(--accent-600);
+  --color-accent-hover: light-dark(var(--accent-700), var(--accent-500));
+  --color-accent-active: light-dark(var(--accent-800), var(--accent-700));
+  --color-accent-subtle: light-dark(var(--accent-50), var(--accent-950));
+  --color-accent-fg: light-dark(var(--accent-600), var(--accent-300));
+  --color-on-accent: var(--neutral-0);
+  --color-focus-ring: light-dark(var(--accent-600), var(--accent-400));
+
+  --color-danger: var(--red-600);
+  --color-danger-hover: light-dark(var(--red-700), var(--red-500));
+  --color-danger-subtle: light-dark(var(--red-50), var(--red-950));
+  --color-danger-fg: light-dark(var(--red-700), var(--red-300));
+  --color-on-danger: var(--neutral-0);
+
+  --color-warning: var(--amber-400);
+  --color-warning-subtle: light-dark(var(--amber-50), var(--amber-950));
+  --color-warning-fg: light-dark(var(--amber-700), var(--amber-300));
+  --color-on-warning: var(--neutral-950);
+
+  --color-success: var(--green-600);
+  --color-success-subtle: light-dark(var(--green-50), var(--green-950));
+  --color-success-fg: light-dark(var(--green-700), var(--green-300));
+  --color-on-success: var(--neutral-0);
+
+  --font-*: initial;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
+  --text-3xl--letter-spacing: -0.015em;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-4xl--letter-spacing: -0.02em;
+
+  --tracking-*: initial;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.02em;
+
+  --leading-*: initial;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  --radius-*: initial;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --shadow-sm: 0 1px 2px light-dark(var(--alpha-shadow-light), var(--alpha-shadow-dark));
+  --shadow-md:
+    0 1px 2px light-dark(var(--alpha-shadow-light), var(--alpha-shadow-dark)),
+    0 4px 12px light-dark(var(--alpha-shadow-light), var(--alpha-shadow-dark));
+  --shadow-lg:
+    0 2px 4px light-dark(var(--alpha-shadow-light), var(--alpha-shadow-dark)),
+    0 12px 32px light-dark(var(--alpha-shadow-light), var(--alpha-shadow-dark));
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-duration-fast: 120ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-*: initial;
+}

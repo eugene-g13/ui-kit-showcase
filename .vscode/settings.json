@@ -1,0 +1,10 @@
+{
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css][html][markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "never"
+  },
+  "oxc.typeAware": true
+}

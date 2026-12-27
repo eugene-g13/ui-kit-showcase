@@ -1,0 +1,24 @@
+// Template from dev-standards: how the code looks. Oxfmt replaces Prettier, a project does not need both.
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  // Project change. Copies of dev-standards templates keep the template's formatting,
+  // so a comparison with the template shows only real differences.
+  // Edits in the project part of `.oxlintrc.jsonc` are formatted by hand.
+  "ignorePatterns": ["oxlint-rules.js", ".oxlintrc.jsonc"],
+  // Two versions of a file fit side by side in a diff. Project change: the template has 120.
+  "printWidth": 110,
+  // Spaces look the same everywhere, while GitHub may show a tab wider than the editor does.
+  "useTabs": false,
+  "tabWidth": 2,
+  "singleQuote": true,
+  // A new last parameter or argument changes one line in a diff, not two.
+  "trailingComma": "all",
+  // Libraries first, then our own files through `@/`, then the files nearby.
+  "sortImports": true,
+  // Tailwind classes in one order, as the official Prettier plugin sorts them: a diff never shows them only moved.
+  // `stylesheet`: the CSS file with `@import "tailwindcss"`, where the sorter finds the project's own classes.
+  // `cn` and `cva` hold classes too: without `functions` only `className` is sorted.
+  "sortTailwindcss": { "stylesheet": "./src/styles/index.css", "functions": ["cn", "cva"] },
+  // VS Code marks a trailing comma in JSON as an error.
+  "overrides": [{ "files": ["*.jsonc"], "options": { "trailingComma": "none" } }]
+}
