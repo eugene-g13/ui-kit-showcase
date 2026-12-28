@@ -4,7 +4,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-import { emulateColorScheme } from './src/test/emulateColorScheme';
+import { emulateColorScheme } from './src/test/emulateColorScheme.ts';
 
 // Baseline Widely available as of December 2026, from baseline-browser-mapping. The older
 // defaults of Vite and Tailwind would rewrite light-dark() into a polyfill that resolves colors
