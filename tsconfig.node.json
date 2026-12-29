@@ -6,6 +6,8 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
+    // Vite is moving to loading its config with Node itself, which needs the `.ts` in an import.
+    "allowImportingTsExtensions": true,
     "types": ["node"],
     "noEmit": true,
     "skipLibCheck": true,

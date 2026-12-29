@@ -24,6 +24,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Component tests run in it. Not cached: Playwright's docs say restoring a cache takes as long as the download.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
