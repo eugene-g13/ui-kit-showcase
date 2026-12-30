@@ -1,3 +1,4 @@
+import { PageHeader } from '@/docs/components/PageHeader';
 import { cn } from '@/lib/cn';
 import { designTokens } from '@/styles/designTokens';
 
@@ -25,23 +26,18 @@ const spacingSteps = [1, 2, 3, 4, 6, 8, 12, 16];
 
 export const TokensPage = () => {
   return (
-    <section aria-labelledby="tokens-heading" className="flex flex-col gap-12">
-      <div className="flex flex-col gap-2">
-        <h2 id="tokens-heading" className="text-3xl font-semibold">
-          Design tokens
-        </h2>
-        <p className="max-w-2xl text-pretty text-fg-muted">
-          Primitive OKLCH scales feed semantic tokens. Components use only the semantic layer, and every color
-          resolves for the light or dark scheme through <code>light-dark()</code>. Tests check the gamut of
-          every primitive and the WCAG contrast of every pair.
-        </p>
-      </div>
+    <div className="flex flex-col gap-12">
+      <PageHeader title="Design tokens">
+        Primitive OKLCH scales feed semantic tokens. Components use only the semantic layer, and every color
+        resolves for the light or dark scheme through <code className="whitespace-nowrap">light-dark()</code>.
+        Tests check the gamut of every primitive and the WCAG contrast of every pair.
+      </PageHeader>
 
       <Subsection id="scales-heading" title="Color scales">
         <div className="flex flex-col gap-6">
           {[...scales].map(([scale, steps]) => (
             <div key={scale} className="flex flex-col gap-2">
-              <h4 className="text-sm font-medium capitalize">{scale}</h4>
+              <h3 className="text-sm font-medium capitalize">{scale}</h3>
               <ol className="grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2">
                 {steps.map(({ step, token }) => (
                   <li key={token} className="flex flex-col gap-1">
@@ -193,6 +189,6 @@ export const TokensPage = () => {
           ))}
         </dl>
       </Subsection>
-    </section>
+    </div>
   );
 };

@@ -20,6 +20,12 @@
     &:has(> head > meta[name='color-scheme'][content='dark']) {
       color-scheme: dark;
     }
+
+    /* The header is sticky from this width on: an anchor or a focused element that the browser
+       scrolls to stops below it, not under it. The header is 16 steps high, plus some air. */
+    @variant lg {
+      scroll-padding-top: calc(var(--spacing) * 20);
+    }
   }
 
   :where(:focus-visible) {

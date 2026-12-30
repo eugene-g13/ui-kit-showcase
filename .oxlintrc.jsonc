@@ -11,7 +11,7 @@
     "reportUnusedDisableDirectives": "error"
   },
   // The syntax tree in `oxlint-rules.js` has no types, so every line there would break the `no-unsafe-*` rules.
-  "ignorePatterns": ["dist", "build", "coverage", "storybook-static", "oxlint-rules.js", ".wrangler"],
+  "ignorePatterns": ["dist", "build", "coverage", "storybook-static", "oxlint-rules.js", ".wrangler", "src/routeTree.gen.ts"],
   // Code that is wrong, not only untidy. The other categories mix useful rules with matters of taste, so their rules are picked below.
   "categories": { "correctness": "error" },
   "rules": {
