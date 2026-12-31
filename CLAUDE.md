@@ -44,7 +44,8 @@ Re-check these holds when upgrading.
 - `src/lib/`: code that knows nothing about this project, used by the kit and the app alike: `cn.ts`.
 - `src/docs/`: documentation pages and docs-only components.
 - `src/demo/`: Warehouse & Orders demo (data, features, pages).
-- `src/routes/`: thin route files; pages live in `docs/` and `demo/`.
+- `src/routes/`: thin route files; pages live in `docs/` and `demo/`. The router plugin writes
+  `src/routeTree.gen.ts` from them during `pnpm dev` and `pnpm build`: commit it, never edit it.
 - `src/app/`: app shell, layouts, providers.
 - `src/test/`: test setup and shared test helpers.
 
@@ -125,9 +126,11 @@ Import boundaries are enforced by Oxlint (`.oxlintrc.jsonc`); its messages give 
 - Every component: `expectNoAxeViolations` from `@/test/expectNoAxeViolations` (both color schemes, contrast
   included), keyboard interaction, each documented state.
 - Pure logic (filters, sorting, schemas, generators) gets unit tests.
+- Anything that needs the router is rendered by address: `renderRoute('/tokens')` from `@/test/renderRoute`.
 
 ## Docs pages
 
+- Every page starts with `PageHeader`: it sets the tab title, and its heading takes focus after a navigation.
 - One page per component in `src/docs/pages/<Component>Page/`, such as `ButtonPage/ButtonPage.tsx`. Sections:
   overview, examples, states matrix, keyboard, props.
 - Each example is a file in `examples/`, rendered and shown as code via a `?raw` import.

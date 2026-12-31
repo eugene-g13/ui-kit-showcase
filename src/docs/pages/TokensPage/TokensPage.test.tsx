@@ -10,7 +10,7 @@ describe('TokensPage', () => {
     const screen = await render(<TokensPage />);
 
     for (const scale of ['neutral', 'accent', 'red', 'amber', 'green']) {
-      await expect.element(screen.getByRole('heading', { level: 4, name: scale })).toBeVisible();
+      await expect.element(screen.getByRole('heading', { level: 3, name: scale })).toBeVisible();
     }
   });
 

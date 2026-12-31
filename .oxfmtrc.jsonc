@@ -4,7 +4,8 @@
   // Project change. Copies of dev-standards templates keep the template's formatting,
   // so a comparison with the template shows only real differences.
   // Edits in the project part of `.oxlintrc.jsonc` are formatted by hand.
-  "ignorePatterns": ["oxlint-rules.js", ".oxlintrc.jsonc"],
+  // `routeTree.gen.ts` is generated and formatted by the router plugin.
+  "ignorePatterns": ["oxlint-rules.js", ".oxlintrc.jsonc", "src/routeTree.gen.ts"],
   // Two versions of a file fit side by side in a diff. Project change: the template has 120.
   "printWidth": 110,
   // Spaces look the same everywhere, while GitHub may show a tab wider than the editor does.

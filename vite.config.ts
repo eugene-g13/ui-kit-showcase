@@ -1,5 +1,6 @@
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
+import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
@@ -13,6 +14,8 @@ const browserTargets = ['chrome125', 'edge125', 'firefox127', 'safari17.5', 'ios
 
 export default defineConfig({
   plugins: [
+    // Writes src/routeTree.gen.ts from src/routes/. It has to come before the React plugin.
+    tanstackRouter({ target: 'react', autoCodeSplitting: true, semicolons: true }),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     // Tailwind's optimizer has fixed browser targets; Vite minifies the CSS with ours instead.
