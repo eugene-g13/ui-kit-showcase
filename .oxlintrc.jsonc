@@ -3,7 +3,9 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "jsx-a11y", "import", "unicorn", "oxc"],
-  "jsPlugins": ["./oxlint-rules.js"],
+  "jsPlugins": ["./oxlint-rules.js", "oxlint-tailwindcss"],
+  // The plugin builds Tailwind from this file, so it knows exactly the classes that exist here.
+  "settings": { "tailwindcss": { "entryPoint": "src/styles/index.css" } },
   "options": {
     // Lets the rules see the types: without it a forgotten `await` is not found.
     "typeAware": true,
@@ -258,6 +260,28 @@
         "jsx-a11y/role-supports-aria-props": "error",
         "jsx-a11y/scope": "error",
         "jsx-a11y/tabindex-no-positive": "error"
+      }
+    },
+
+    // Tailwind classes: Tailwind itself reports none of these mistakes.
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "tailwindcss/no-unknown-classes": "error",
+        // `not-sr-only` resets many properties at once, and the classes next to it override some of them on purpose.
+        "tailwindcss/no-conflicting-classes": ["error", { "allow": ["not-sr-only$"] }],
+        "tailwindcss/no-restricted-classes": [
+          "error",
+          {
+            "patterns": [
+              {
+                // Paddings, margins, gaps and offsets with a half step (`p-1.5`) or an arbitrary value (`p-[13px]`).
+                "pattern": "^(.*:)?-?(scroll-)?([pm]([trblxyse]|b[se])?|gap(-[xy])?|space-[xy]|inset(-([xyse]|b[se]))?|top|right|bottom|left|start|end)-(\\d*\\.\\d+|\\[.+\\])!?$",
+                "message": "Spacing uses integer steps of 4px: `p-1`, `p-2`. For a justified exception disable the rule on this line and say why."
+              }
+            ]
+          }
+        ]
       }
     },
 
