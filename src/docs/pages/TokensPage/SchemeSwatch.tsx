@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn';
+import { schemeSwatchStyles } from './SchemeSwatch.styles';
 
 interface SchemeSwatchProps {
   token: string;
@@ -11,10 +11,7 @@ export const SchemeSwatch = ({ token, primitive, scheme }: SchemeSwatchProps) =>
     <span className="flex items-center gap-2">
       <span
         aria-hidden="true"
-        className={cn(
-          'size-6 shrink-0 rounded-md border border-border',
-          scheme === 'light' ? 'scheme-light' : 'scheme-dark',
-        )}
+        className={schemeSwatchStyles({ scheme })}
         style={{ backgroundColor: `var(${token})` }}
       />
       <code className="font-mono text-xs whitespace-nowrap text-fg-muted">{primitive.slice(2)}</code>

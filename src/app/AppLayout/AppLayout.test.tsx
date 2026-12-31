@@ -4,6 +4,8 @@ import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeViolations } from '@/test/expectNoAxeViolations';
 import { renderRoute } from '@/test/renderRoute';
 
+const paths = ['/', '/tokens', '/components/button', '/missing'];
+
 describe('AppLayout', () => {
   it('marks the current page in the navigation', async () => {
     const screen = await renderRoute('/tokens');
@@ -65,7 +67,7 @@ describe('AppLayout', () => {
   ])('fits a screen $width px wide without horizontal scrolling', async ({ width, height }) => {
     await page.viewport(width, height);
 
-    for (const path of ['/', '/tokens', '/missing']) {
+    for (const path of paths) {
       const screen = await renderRoute(path);
       await expect.element(screen.getByRole('heading', { level: 1 })).toBeVisible();
       expect(document.documentElement.scrollWidth, path).toBe(width);
@@ -73,7 +75,7 @@ describe('AppLayout', () => {
     }
   });
 
-  it.each(['/', '/tokens', '/missing'])('has no detectable accessibility violations at %s', async (path) => {
+  it.each(paths)('has no detectable accessibility violations at %s', async (path) => {
     const screen = await renderRoute(path);
     await expect.element(screen.getByRole('heading', { level: 1 })).toBeVisible();
 

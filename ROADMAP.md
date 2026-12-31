@@ -7,6 +7,7 @@ Each stage ends with a review. Every stage leaves the deployed site working and 
 | Topic                | Decision                                                                       |
 | -------------------- | ------------------------------------------------------------------------------ |
 | Colors               | Neutral and accent scales, plus danger, warning and success scales             |
+| Component behavior   | Base UI: it has every component of stages 3 and 4, and Radix's authors make it |
 | Large option lists   | Combobox (Base UI) in the kit                                                  |
 | Routing              | TanStack Router, file-based, search params validated with zod                  |
 | Runtime and packages | Node 24 LTS, pnpm                                                              |

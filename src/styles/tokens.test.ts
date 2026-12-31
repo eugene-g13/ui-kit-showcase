@@ -28,6 +28,7 @@ const pairs: [foreground: string, background: string, minimum: number][] = [
   ['accent-fg', 'accent-subtle', TEXT],
   ['on-danger', 'danger', TEXT],
   ['on-danger', 'danger-hover', TEXT],
+  ['on-danger', 'danger-active', TEXT],
   ['danger-fg', 'danger-subtle', TEXT],
   ['on-warning', 'warning', TEXT],
   ['warning-fg', 'warning-subtle', TEXT],
