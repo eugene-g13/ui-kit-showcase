@@ -79,10 +79,10 @@ Import boundaries are enforced by Oxlint (`.oxlintrc.jsonc`); its messages give 
   the inline script in `index.html`), and `index.css` maps it back. Components never use the `dark:` variant.
 - To force a scheme on a subtree, put `scheme-light` or `scheme-dark` on an element that has its own
   background, and set inherited colors such as `color` again on that element.
-- Tailwind's default palette, radii and shadows are reset: only the utilities from `tokens.css` exist, and
-  any other class silently does nothing.
-- Spacing uses integer steps of the 4px base (`p-1` = 4px). No half steps, no arbitrary values like
-  `p-[13px]`; a justified exception gets a comment.
+- Tailwind's default palette, radii and shadows are reset: only the utilities from `tokens.css` exist.
+  Any other class does nothing, and Oxlint reports it.
+- Spacing uses integer steps of the 4px base (`p-1` = 4px), checked by Oxlint. For a justified exception
+  disable the rule on that line and say why.
 - Motion durations and easings come from tokens (`duration-fast|base|slow`, `ease-out|in|in-out`). Under
   `prefers-reduced-motion: reduce`, remove movement; short opacity fades at most. Handle it per component,
   next to the animation; no global kill switch.
