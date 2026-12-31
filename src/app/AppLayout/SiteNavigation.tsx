@@ -10,6 +10,7 @@ interface SiteNavigationItem {
 const items: SiteNavigationItem[] = [
   { to: '/', label: 'Overview' },
   { to: '/tokens', label: 'Design tokens' },
+  { to: '/components/button', label: 'Button' },
 ];
 
 // One list for every width: a scrollable row under the header on narrow screens, a sidebar on wide ones.

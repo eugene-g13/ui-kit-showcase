@@ -1,11 +1,11 @@
 import { PageHeader } from '@/docs/components/PageHeader';
+import { Subsection } from '@/docs/components/Subsection';
 import { cn } from '@/lib/cn';
 import { designTokens } from '@/styles/designTokens';
 
 import { themeTokens } from './helpers/themeTokens';
 import { toPixels } from './helpers/toPixels';
 import { SchemeSwatch } from './SchemeSwatch';
-import { Subsection } from './Subsection';
 
 const { primitives, semanticColors } = designTokens;
 

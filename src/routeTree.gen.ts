@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as TokensRouteImport } from './routes/tokens';
+import { Route as ComponentsButtonRouteImport } from './routes/components/button';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const TokensRoute = TokensRouteImport.update({
   path: '/tokens',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
+  id: '/components/button',
+  path: '/components/button',
+  getParentRoute: () => rootRouteImport,
+} as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/button': typeof ComponentsButtonRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/button': typeof ComponentsButtonRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/button': typeof ComponentsButtonRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/tokens';
+  fullPaths: '/' | '/tokens' | '/components/button';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/tokens';
-  id: '__root__' | '/' | '/tokens';
+  to: '/' | '/tokens' | '/components/button';
+  id: '__root__' | '/' | '/tokens' | '/components/button';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   TokensRoute: typeof TokensRoute;
+  ComponentsButtonRoute: typeof ComponentsButtonRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TokensRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/button': {
+      id: '/components/button';
+      path: '/components/button';
+      fullPath: '/components/button';
+      preLoaderRoute: typeof ComponentsButtonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TokensRoute: TokensRoute,
+  ComponentsButtonRoute: ComponentsButtonRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

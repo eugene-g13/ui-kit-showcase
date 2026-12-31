@@ -2,9 +2,22 @@ import { Link } from '@tanstack/react-router';
 
 import { PageHeader } from '@/docs/components/PageHeader';
 
+const ready = [
+  {
+    to: '/tokens',
+    title: 'Design tokens',
+    description: 'Colors, typography, spacing, shape and motion for the light and dark themes.',
+  },
+  {
+    to: '/components/button',
+    title: 'Button',
+    description: 'Four variants and two sizes, built on Base UI.',
+  },
+] as const;
+
 const upcoming = [
   {
-    title: 'Components',
+    title: 'More components',
     description: 'Accessible components on Base UI primitives, documented in every state.',
   },
   {
@@ -24,16 +37,18 @@ export const OverviewPage = () => {
         <h2 id="ready-heading" className="text-2xl font-semibold">
           Ready
         </h2>
-        <div className="rounded-lg border border-border bg-surface p-4">
-          <h3 className="font-medium">
-            <Link to="/tokens" className="text-accent-fg underline underline-offset-4">
-              Design tokens
-            </Link>
-          </h3>
-          <p className="mt-1 text-sm text-fg-muted">
-            Colors, typography, spacing, shape and motion for the light and dark themes.
-          </p>
-        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {ready.map(({ to, title, description }) => (
+            <li key={to} className="rounded-lg border border-border bg-surface p-4">
+              <h3 className="font-medium">
+                <Link to={to} className="text-accent-fg underline underline-offset-4">
+                  {title}
+                </Link>
+              </h3>
+              <p className="mt-1 text-sm text-fg-muted">{description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="upcoming-heading" className="flex flex-col gap-4">
