@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as TokensRouteImport } from './routes/tokens';
+import { Route as ComponentsBadgeRouteImport } from './routes/components/badge';
 import { Route as ComponentsButtonRouteImport } from './routes/components/button';
 import { Route as ComponentsSpinnerRouteImport } from './routes/components/spinner';
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const TokensRoute = TokensRouteImport.update({
   id: '/tokens',
   path: '/tokens',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsBadgeRoute = ComponentsBadgeRouteImport.update({
+  id: '/components/badge',
+  path: '/components/badge',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
@@ -38,12 +44,14 @@ const ComponentsSpinnerRoute = ComponentsSpinnerRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/badge': typeof ComponentsBadgeRoute;
   '/components/button': typeof ComponentsButtonRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/badge': typeof ComponentsBadgeRoute;
   '/components/button': typeof ComponentsButtonRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
 }
@@ -51,21 +59,38 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
+  '/components/badge': typeof ComponentsBadgeRoute;
   '/components/button': typeof ComponentsButtonRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/tokens' | '/components/button' | '/components/spinner';
+  fullPaths:
+    | '/'
+    | '/tokens'
+    | '/components/badge'
+    | '/components/button'
+    | '/components/spinner';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/tokens' | '/components/button' | '/components/spinner';
+  to:
+    | '/'
+    | '/tokens'
+    | '/components/badge'
+    | '/components/button'
+    | '/components/spinner';
   id:
-    '__root__' | '/' | '/tokens' | '/components/button' | '/components/spinner';
+    | '__root__'
+    | '/'
+    | '/tokens'
+    | '/components/badge'
+    | '/components/button'
+    | '/components/spinner';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   TokensRoute: typeof TokensRoute;
+  ComponentsBadgeRoute: typeof ComponentsBadgeRoute;
   ComponentsButtonRoute: typeof ComponentsButtonRoute;
   ComponentsSpinnerRoute: typeof ComponentsSpinnerRoute;
 }
@@ -84,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/tokens';
       fullPath: '/tokens';
       preLoaderRoute: typeof TokensRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/badge': {
+      id: '/components/badge';
+      path: '/components/badge';
+      fullPath: '/components/badge';
+      preLoaderRoute: typeof ComponentsBadgeRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/button': {
@@ -106,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TokensRoute: TokensRoute,
+  ComponentsBadgeRoute: ComponentsBadgeRoute,
   ComponentsButtonRoute: ComponentsButtonRoute,
   ComponentsSpinnerRoute: ComponentsSpinnerRoute,
 };

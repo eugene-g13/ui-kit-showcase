@@ -14,6 +14,11 @@ const NON_TEXT = 3;
 const surfaces = ['bg', 'bg-subtle', 'bg-muted', 'surface'];
 const textTokens = ['fg', 'fg-muted', 'accent-fg', 'danger-fg', 'warning-fg', 'success-fg'];
 const boundaryTokens = ['border-strong', 'focus-ring', 'accent', 'danger'];
+// Every color with a soft background and its own text on it: `danger`, `teal`. `bg-subtle` is a page surface.
+const softColors = semanticColors.flatMap(({ name }) => {
+  const color = /^--color-(\w+)-subtle$/.exec(name)?.[1];
+  return color && color !== 'bg' ? [color] : [];
+});
 
 // Every pair a component may render, with its WCAG 2.2 minimum.
 const pairs: [foreground: string, background: string, minimum: number][] = [
@@ -22,18 +27,15 @@ const pairs: [foreground: string, background: string, minimum: number][] = [
   ...['bg', 'bg-subtle', 'surface'].flatMap((bg) =>
     boundaryTokens.map((fg) => [fg, bg, NON_TEXT] as [string, string, number]),
   ),
+  ...softColors.map((color) => [`${color}-fg`, `${color}-subtle`, TEXT] as [string, string, number]),
   ['on-accent', 'accent', TEXT],
   ['on-accent', 'accent-hover', TEXT],
   ['on-accent', 'accent-active', TEXT],
-  ['accent-fg', 'accent-subtle', TEXT],
   ['on-danger', 'danger', TEXT],
   ['on-danger', 'danger-hover', TEXT],
   ['on-danger', 'danger-active', TEXT],
-  ['danger-fg', 'danger-subtle', TEXT],
   ['on-warning', 'warning', TEXT],
-  ['warning-fg', 'warning-subtle', TEXT],
   ['on-success', 'success', TEXT],
-  ['success-fg', 'success-subtle', TEXT],
   ['fg-inverse', 'bg-inverse', TEXT],
 ];
 

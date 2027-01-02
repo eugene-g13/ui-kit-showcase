@@ -9,6 +9,11 @@ const ready = [
     description: 'Colors, typography, spacing, shape and motion for the light and dark themes.',
   },
   {
+    to: '/components/badge',
+    title: 'Badge',
+    description: 'A label for a status or a category: five statuses, seventeen colors and two shapes.',
+  },
+  {
     to: '/components/button',
     title: 'Button',
     description: 'Four variants, two sizes and a loading state, built on Base UI.',

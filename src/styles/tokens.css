@@ -77,6 +77,174 @@
     --green-900: oklch(0.3 0.06 152);
     --green-950: oklch(0.24 0.045 152);
 
+    --orange-50: oklch(0.97 0.015 47);
+    --orange-100: oklch(0.94 0.03 47);
+    --orange-200: oklch(0.885 0.065 47);
+    --orange-300: oklch(0.81 0.115 47);
+    --orange-400: oklch(0.71 0.18 47);
+    --orange-500: oklch(0.62 0.17 47);
+    --orange-600: oklch(0.55 0.15 47);
+    --orange-700: oklch(0.48 0.13 47);
+    --orange-800: oklch(0.4 0.11 47);
+    --orange-900: oklch(0.315 0.085 47);
+    --orange-950: oklch(0.25 0.065 47);
+
+    --yellow-50: oklch(0.975 0.045 98);
+    --yellow-100: oklch(0.955 0.08 98);
+    --yellow-200: oklch(0.92 0.12 98);
+    --yellow-300: oklch(0.88 0.14 98);
+    --yellow-400: oklch(0.84 0.17 98);
+    --yellow-500: oklch(0.74 0.15 98);
+    --yellow-600: oklch(0.61 0.125 98);
+    --yellow-700: oklch(0.5 0.1 98);
+    --yellow-800: oklch(0.415 0.085 98);
+    --yellow-900: oklch(0.325 0.065 98);
+    --yellow-950: oklch(0.26 0.05 98);
+
+    --lime-50: oklch(0.97 0.04 124);
+    --lime-100: oklch(0.945 0.08 124);
+    --lime-200: oklch(0.91 0.13 124);
+    --lime-300: oklch(0.86 0.16 124);
+    --lime-400: oklch(0.8 0.195 124);
+    --lime-500: oklch(0.71 0.175 124);
+    --lime-600: oklch(0.59 0.145 124);
+    --lime-700: oklch(0.48 0.115 124);
+    --lime-800: oklch(0.4 0.095 124);
+    --lime-900: oklch(0.32 0.075 124);
+    --lime-950: oklch(0.26 0.06 124);
+
+    --emerald-50: oklch(0.97 0.02 166);
+    --emerald-100: oklch(0.94 0.04 166);
+    --emerald-200: oklch(0.885 0.075 166);
+    --emerald-300: oklch(0.81 0.13 166);
+    --emerald-400: oklch(0.71 0.145 166);
+    --emerald-500: oklch(0.62 0.125 166);
+    --emerald-600: oklch(0.55 0.11 166);
+    --emerald-700: oklch(0.48 0.095 166);
+    --emerald-800: oklch(0.4 0.08 166);
+    --emerald-900: oklch(0.315 0.065 166);
+    --emerald-950: oklch(0.25 0.05 166);
+
+    --teal-50: oklch(0.97 0.02 185);
+    --teal-100: oklch(0.94 0.04 185);
+    --teal-200: oklch(0.885 0.075 185);
+    --teal-300: oklch(0.81 0.13 185);
+    --teal-400: oklch(0.71 0.125 185);
+    --teal-500: oklch(0.62 0.105 185);
+    --teal-600: oklch(0.55 0.095 185);
+    --teal-700: oklch(0.48 0.08 185);
+    --teal-800: oklch(0.4 0.07 185);
+    --teal-900: oklch(0.315 0.055 185);
+    --teal-950: oklch(0.25 0.04 185);
+
+    --cyan-50: oklch(0.97 0.02 210);
+    --cyan-100: oklch(0.94 0.04 210);
+    --cyan-200: oklch(0.885 0.075 210);
+    --cyan-300: oklch(0.81 0.13 210);
+    --cyan-400: oklch(0.71 0.12 210);
+    --cyan-500: oklch(0.62 0.105 210);
+    --cyan-600: oklch(0.55 0.095 210);
+    --cyan-700: oklch(0.48 0.08 210);
+    --cyan-800: oklch(0.4 0.065 210);
+    --cyan-900: oklch(0.315 0.05 210);
+    --cyan-950: oklch(0.25 0.04 210);
+
+    --sky-50: oklch(0.97 0.015 235);
+    --sky-100: oklch(0.94 0.03 235);
+    --sky-200: oklch(0.885 0.065 235);
+    --sky-300: oklch(0.81 0.11 235);
+    --sky-400: oklch(0.71 0.15 235);
+    --sky-500: oklch(0.62 0.13 235);
+    --sky-600: oklch(0.55 0.115 235);
+    --sky-700: oklch(0.48 0.1 235);
+    --sky-800: oklch(0.4 0.08 235);
+    --sky-900: oklch(0.315 0.065 235);
+    --sky-950: oklch(0.25 0.05 235);
+
+    --blue-50: oklch(0.97 0.01 255);
+    --blue-100: oklch(0.94 0.025 255);
+    --blue-200: oklch(0.885 0.055 255);
+    --blue-300: oklch(0.81 0.095 255);
+    --blue-400: oklch(0.71 0.15 255);
+    --blue-500: oklch(0.62 0.2 255);
+    --blue-600: oklch(0.55 0.18 255);
+    --blue-700: oklch(0.48 0.155 255);
+    --blue-800: oklch(0.4 0.13 255);
+    --blue-900: oklch(0.315 0.1 255);
+    --blue-950: oklch(0.25 0.075 255);
+
+    --indigo-50: oklch(0.97 0.01 278);
+    --indigo-100: oklch(0.94 0.025 278);
+    --indigo-200: oklch(0.885 0.055 278);
+    --indigo-300: oklch(0.81 0.095 278);
+    --indigo-400: oklch(0.71 0.15 278);
+    --indigo-500: oklch(0.62 0.205 278);
+    --indigo-600: oklch(0.55 0.21 278);
+    --indigo-700: oklch(0.48 0.18 278);
+    --indigo-800: oklch(0.4 0.15 278);
+    --indigo-900: oklch(0.315 0.105 278);
+    --indigo-950: oklch(0.25 0.075 278);
+
+    --violet-50: oklch(0.97 0.01 293);
+    --violet-100: oklch(0.94 0.03 293);
+    --violet-200: oklch(0.885 0.06 293);
+    --violet-300: oklch(0.81 0.1 293);
+    --violet-400: oklch(0.71 0.165 293);
+    --violet-500: oklch(0.62 0.22 293);
+    --violet-600: oklch(0.55 0.21 293);
+    --violet-700: oklch(0.48 0.18 293);
+    --violet-800: oklch(0.4 0.15 293);
+    --violet-900: oklch(0.315 0.105 293);
+    --violet-950: oklch(0.25 0.075 293);
+
+    --purple-50: oklch(0.97 0.015 308);
+    --purple-100: oklch(0.94 0.035 308);
+    --purple-200: oklch(0.885 0.07 308);
+    --purple-300: oklch(0.81 0.12 308);
+    --purple-400: oklch(0.71 0.18 308);
+    --purple-500: oklch(0.62 0.22 308);
+    --purple-600: oklch(0.55 0.21 308);
+    --purple-700: oklch(0.48 0.18 308);
+    --purple-800: oklch(0.4 0.15 308);
+    --purple-900: oklch(0.315 0.105 308);
+    --purple-950: oklch(0.25 0.075 308);
+
+    --fuchsia-50: oklch(0.97 0.02 328);
+    --fuchsia-100: oklch(0.94 0.04 328);
+    --fuchsia-200: oklch(0.885 0.075 328);
+    --fuchsia-300: oklch(0.81 0.13 328);
+    --fuchsia-400: oklch(0.71 0.18 328);
+    --fuchsia-500: oklch(0.62 0.22 328);
+    --fuchsia-600: oklch(0.55 0.21 328);
+    --fuchsia-700: oklch(0.48 0.18 328);
+    --fuchsia-800: oklch(0.4 0.15 328);
+    --fuchsia-900: oklch(0.315 0.105 328);
+    --fuchsia-950: oklch(0.25 0.075 328);
+
+    --pink-50: oklch(0.97 0.015 350);
+    --pink-100: oklch(0.94 0.035 350);
+    --pink-200: oklch(0.885 0.07 350);
+    --pink-300: oklch(0.81 0.125 350);
+    --pink-400: oklch(0.71 0.18 350);
+    --pink-500: oklch(0.62 0.22 350);
+    --pink-600: oklch(0.55 0.21 350);
+    --pink-700: oklch(0.48 0.18 350);
+    --pink-800: oklch(0.4 0.15 350);
+    --pink-900: oklch(0.315 0.105 350);
+    --pink-950: oklch(0.25 0.075 350);
+
+    --rose-50: oklch(0.97 0.01 8);
+    --rose-100: oklch(0.94 0.03 8);
+    --rose-200: oklch(0.885 0.06 8);
+    --rose-300: oklch(0.81 0.11 8);
+    --rose-400: oklch(0.71 0.18 8);
+    --rose-500: oklch(0.62 0.22 8);
+    --rose-600: oklch(0.55 0.21 8);
+    --rose-700: oklch(0.48 0.18 8);
+    --rose-800: oklch(0.4 0.15 8);
+    --rose-900: oklch(0.315 0.105 8);
+    --rose-950: oklch(0.25 0.075 8);
+
     --alpha-shadow-light: oklch(0.25 0.02 265 / 0.08);
     --alpha-shadow-dark: oklch(0 0 0 / 0.4);
     --alpha-scrim-light: oklch(0.25 0.02 265 / 0.45);
@@ -128,6 +296,42 @@
   --color-success-subtle: light-dark(var(--green-50), var(--green-950));
   --color-success-fg: light-dark(var(--green-700), var(--green-300));
   --color-on-success: var(--neutral-0);
+
+  /* Category colors only tell things apart. When a color has a meaning, use danger, warning or success. */
+  --color-red-subtle: light-dark(var(--red-50), var(--red-950));
+  --color-red-fg: light-dark(var(--red-700), var(--red-300));
+  --color-orange-subtle: light-dark(var(--orange-50), var(--orange-950));
+  --color-orange-fg: light-dark(var(--orange-700), var(--orange-300));
+  --color-amber-subtle: light-dark(var(--amber-50), var(--amber-950));
+  --color-amber-fg: light-dark(var(--amber-700), var(--amber-300));
+  --color-yellow-subtle: light-dark(var(--yellow-50), var(--yellow-950));
+  --color-yellow-fg: light-dark(var(--yellow-700), var(--yellow-300));
+  --color-lime-subtle: light-dark(var(--lime-50), var(--lime-950));
+  --color-lime-fg: light-dark(var(--lime-700), var(--lime-300));
+  --color-green-subtle: light-dark(var(--green-50), var(--green-950));
+  --color-green-fg: light-dark(var(--green-700), var(--green-300));
+  --color-emerald-subtle: light-dark(var(--emerald-50), var(--emerald-950));
+  --color-emerald-fg: light-dark(var(--emerald-700), var(--emerald-300));
+  --color-teal-subtle: light-dark(var(--teal-50), var(--teal-950));
+  --color-teal-fg: light-dark(var(--teal-700), var(--teal-300));
+  --color-cyan-subtle: light-dark(var(--cyan-50), var(--cyan-950));
+  --color-cyan-fg: light-dark(var(--cyan-700), var(--cyan-300));
+  --color-sky-subtle: light-dark(var(--sky-50), var(--sky-950));
+  --color-sky-fg: light-dark(var(--sky-700), var(--sky-300));
+  --color-blue-subtle: light-dark(var(--blue-50), var(--blue-950));
+  --color-blue-fg: light-dark(var(--blue-700), var(--blue-300));
+  --color-indigo-subtle: light-dark(var(--indigo-50), var(--indigo-950));
+  --color-indigo-fg: light-dark(var(--indigo-700), var(--indigo-300));
+  --color-violet-subtle: light-dark(var(--violet-50), var(--violet-950));
+  --color-violet-fg: light-dark(var(--violet-700), var(--violet-300));
+  --color-purple-subtle: light-dark(var(--purple-50), var(--purple-950));
+  --color-purple-fg: light-dark(var(--purple-700), var(--purple-300));
+  --color-fuchsia-subtle: light-dark(var(--fuchsia-50), var(--fuchsia-950));
+  --color-fuchsia-fg: light-dark(var(--fuchsia-700), var(--fuchsia-300));
+  --color-pink-subtle: light-dark(var(--pink-50), var(--pink-950));
+  --color-pink-fg: light-dark(var(--pink-700), var(--pink-300));
+  --color-rose-subtle: light-dark(var(--rose-50), var(--rose-950));
+  --color-rose-fg: light-dark(var(--rose-700), var(--rose-300));
 
   --font-*: initial;
   --font-sans:
