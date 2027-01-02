@@ -134,7 +134,7 @@ Import boundaries are enforced by Oxlint (`.oxlintrc.jsonc`); its messages give 
 - One page per component in `src/docs/pages/<Component>Page/`, such as `ButtonPage/ButtonPage.tsx`. Sections:
   overview, examples, states matrix, keyboard, props.
 - Each example is a file in `examples/`, rendered and shown as code via a `?raw` import.
-  Never duplicate example code by hand.
+  Never duplicate example code by hand. Its name starts with the component: `ButtonLoadingExample`.
 
 ## Demo app
 

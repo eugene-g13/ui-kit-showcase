@@ -10,6 +10,7 @@ interface SiteNavigationItem {
 const items: SiteNavigationItem[] = [
   { to: '/', label: 'Overview' },
   { to: '/tokens', label: 'Design tokens' },
+  { to: '/components/badge', label: 'Badge' },
   { to: '/components/button', label: 'Button' },
   { to: '/components/spinner', label: 'Spinner' },
 ];

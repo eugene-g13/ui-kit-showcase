@@ -4,7 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeViolations } from '@/test/expectNoAxeViolations';
 import { renderRoute } from '@/test/renderRoute';
 
-const paths = ['/', '/tokens', '/components/button', '/components/spinner', '/missing'];
+const paths = ['/', '/tokens', '/components/badge', '/components/button', '/components/spinner', '/missing'];
 
 describe('AppLayout', () => {
   it('marks the current page in the navigation', async () => {
