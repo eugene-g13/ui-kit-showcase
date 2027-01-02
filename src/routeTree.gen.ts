@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as TokensRouteImport } from './routes/tokens';
 import { Route as ComponentsButtonRouteImport } from './routes/components/button';
+import { Route as ComponentsSpinnerRouteImport } from './routes/components/spinner';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,45 @@ const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
   path: '/components/button',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsSpinnerRoute = ComponentsSpinnerRouteImport.update({
+  id: '/components/spinner',
+  path: '/components/spinner',
+  getParentRoute: () => rootRouteImport,
+} as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/spinner': typeof ComponentsSpinnerRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/spinner': typeof ComponentsSpinnerRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/tokens': typeof TokensRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/spinner': typeof ComponentsSpinnerRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/tokens' | '/components/button';
+  fullPaths: '/' | '/tokens' | '/components/button' | '/components/spinner';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/tokens' | '/components/button';
-  id: '__root__' | '/' | '/tokens' | '/components/button';
+  to: '/' | '/tokens' | '/components/button' | '/components/spinner';
+  id:
+    '__root__' | '/' | '/tokens' | '/components/button' | '/components/spinner';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   TokensRoute: typeof TokensRoute;
   ComponentsButtonRoute: typeof ComponentsButtonRoute;
+  ComponentsSpinnerRoute: typeof ComponentsSpinnerRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +93,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsButtonRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/spinner': {
+      id: '/components/spinner';
+      path: '/components/spinner';
+      fullPath: '/components/spinner';
+      preLoaderRoute: typeof ComponentsSpinnerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
@@ -89,6 +107,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TokensRoute: TokensRoute,
   ComponentsButtonRoute: ComponentsButtonRoute,
+  ComponentsSpinnerRoute: ComponentsSpinnerRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

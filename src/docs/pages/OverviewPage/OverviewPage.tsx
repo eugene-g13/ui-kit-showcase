@@ -11,7 +11,13 @@ const ready = [
   {
     to: '/components/button',
     title: 'Button',
-    description: 'Four variants and two sizes, built on Base UI.',
+    description: 'Four variants, two sizes and a loading state, built on Base UI.',
+  },
+  {
+    to: '/components/spinner',
+    title: 'Spinner',
+    description:
+      'Shows that something is running. Turns, or only fades when the system asks for less motion.',
   },
 ] as const;
 
