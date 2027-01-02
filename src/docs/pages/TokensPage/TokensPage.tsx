@@ -21,7 +21,11 @@ const textSizes = themeTokens('--text-');
 const fontWeights = themeTokens('--font-weight-');
 const radii = themeTokens('--radius-');
 const shadows = themeTokens('--shadow-');
-const motion = [...themeTokens('--transition-duration-'), ...themeTokens('--ease-')];
+const motion = [
+  ...themeTokens('--transition-duration-'),
+  ...themeTokens('--ease-'),
+  ...themeTokens('--animate-'),
+];
 const spacingSteps = [1, 2, 3, 4, 6, 8, 12, 16];
 
 export const TokensPage = () => {

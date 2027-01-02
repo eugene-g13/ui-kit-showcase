@@ -99,6 +99,52 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('ignores clicks while loading, and keeps focus, width and colors', async () => {
+    const onClick = vi.fn();
+    const screen = await render(<Button onClick={onClick}>Save changes</Button>);
+    const button = screen.getByRole('button');
+    await userEvent.keyboard('{Tab}');
+    const { width } = button.element().getBoundingClientRect();
+    // The pointer may still be over the button after an earlier test: its hover color has to fade out first.
+    await userEvent.unhover(button);
+    await Promise.allSettled(
+      button
+        .element()
+        .getAnimations()
+        .map((animation) => animation.finished),
+    );
+    const background = backgroundOf(button.element());
+
+    await screen.rerender(
+      <Button loading onClick={onClick}>
+        Save changes
+      </Button>,
+    );
+    await userEvent.keyboard('{Enter}');
+    await button.click({ force: true });
+
+    expect(onClick).not.toHaveBeenCalled();
+    await expect.element(button).toHaveFocus();
+    expect(button.element().getBoundingClientRect().width).toBe(width);
+    expect(backgroundOf(button.element())).toBe(background);
+  });
+
+  it('adds the loading state to its name', async () => {
+    const screen = await render(<Button loading>Save changes</Button>);
+
+    await expect.element(screen.getByRole('button')).toHaveAccessibleName('Save changes loading');
+  });
+
+  it('keeps the name given by aria-label while loading', async () => {
+    const screen = await render(
+      <Button loading aria-label="Delete">
+        ×
+      </Button>,
+    );
+
+    await expect.element(screen.getByRole('button')).toHaveAccessibleName('Delete');
+  });
+
   it('lets className override its own classes', async () => {
     const screen = await render(<Button className="px-8">Save</Button>);
 
@@ -116,6 +162,9 @@ describe('Button', () => {
               </Button>
               <Button variant={variant} size={size} disabled>
                 {variant} {size} disabled
+              </Button>
+              <Button variant={variant} size={size} loading>
+                {variant} {size}
               </Button>
             </div>
           )),

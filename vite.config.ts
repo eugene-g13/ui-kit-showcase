@@ -6,6 +6,7 @@ import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
 import { emulateColorScheme } from './src/test/emulateColorScheme.ts';
+import { emulateReducedMotion } from './src/test/emulateReducedMotion.ts';
 
 // Baseline Widely available as of December 2026, from baseline-browser-mapping. The older
 // defaults of Vite and Tailwind would rewrite light-dark() into a polyfill that resolves colors
@@ -55,7 +56,7 @@ export default defineConfig({
             viewport: { width: 1280, height: 800 },
             // The images would land in `src/`, next to the tests.
             screenshotFailures: false,
-            commands: { emulateColorScheme },
+            commands: { emulateColorScheme, emulateReducedMotion },
           },
         },
       },

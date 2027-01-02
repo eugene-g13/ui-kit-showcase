@@ -2,6 +2,8 @@ import { PageHeader } from '@/docs/components/PageHeader';
 import { Subsection } from '@/docs/components/Subsection';
 import { Button } from '@/ui/Button';
 
+import { ButtonLoadingExample } from './examples/ButtonLoadingExample';
+
 const variants = [
   { variant: 'primary', label: 'Create order', usage: 'The main action of a view, one per view.' },
   { variant: 'secondary', label: 'Export', usage: 'Every other action that should stay easy to find.' },
@@ -45,6 +47,21 @@ export const ButtonPage = () => {
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
+        </div>
+      </Subsection>
+
+      <Subsection id="loading-heading" title="Loading">
+        <p className="max-w-2xl text-fg-muted">
+          While an action is running, the button shows a spinner and ignores clicks, so nothing is sent twice.
+          It keeps its width and focus. Click the first one to see it.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <ButtonLoadingExample />
+          {variants.map(({ variant, label }) => (
+            <Button key={variant} variant={variant} loading>
+              {label}
+            </Button>
+          ))}
         </div>
       </Subsection>
 
